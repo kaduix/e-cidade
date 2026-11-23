@@ -147,7 +147,7 @@ class CargaRescisao extends Carga
 
                 unset($rubrica);
                 $json = json_encode($rubricas);
-                $rescisao->desligamento_rubricas_json = html_entity_decode(utf8_decode($json));
+                $rescisao->desligamento_rubricas_json = html_entity_decode(mb_convert_encoding($json, 'ISO-8859-1', 'UTF-8'));
             }
 
             return $rescisao;
