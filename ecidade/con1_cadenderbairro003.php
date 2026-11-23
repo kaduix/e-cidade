@@ -31,10 +31,7 @@ include(modification("libs/db_sessoes.php"));
 include(modification("libs/db_usuariosonline.php"));
 include(modification("classes/db_cadenderbairro_classe.php"));
 include(modification("dbforms/db_funcoes.php"));
-parse_str($HTTP_SERVER_VARS["QUERY_STRING"] ?? "", $queryString);
-if (isset($queryString["chavepesquisa"])) {
-  $chavepesquisa = $queryString["chavepesquisa"];
-}
+parse_str($HTTP_SERVER_VARS["QUERY_STRING"]);
 db_postmemory($HTTP_POST_VARS);
 $clcadenderbairro = new cl_cadenderbairro;
 $db_botao = false;
